@@ -1,0 +1,59 @@
+<header class="header" [class.scrolled]="isScrolled">
+    <div class="header__container">
+        <a routerLink="/" class="header__logo">
+            <span class="logo-text">Khoa's <span>Blog</span></span>
+        </a>
+
+        <nav class="header__nav" [class.mobile-open]="isMobileMenuOpen">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Trang chủ</a>
+                </li>
+                <li class="nav-item">
+                    <a routerLink="/category/software" routerLinkActive="active">Chủ đề phần mềm</a>
+                </li>
+                <li class="nav-item">
+                    <a routerLink="/category/security" routerLinkActive="active">Chủ đề bảo mật</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="header__actions">
+            <!-- Create Post Button (Premium Style) -->
+            <a routerLink="/create-post" class="create-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+                <span class="btn-text">Viết bài</span>
+            </a>
+
+            <!-- Search fake placeholder -->
+            <button class="search-btn" aria-label="Search">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+
+            <!-- Mobile Toggle -->
+            <button class="menu-toggle" (click)="toggleMobileMenu()" aria-label="Toggle menu">
+                <svg *ngIf="!isMobileMenuOpen" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg *ngIf="isMobileMenuOpen" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+</header>

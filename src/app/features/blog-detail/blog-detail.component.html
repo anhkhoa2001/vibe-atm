@@ -1,0 +1,42 @@
+<article class="blog-detail" *ngIf="post">
+    <button class="back-btn" (click)="goBack()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Quay lại
+    </button>
+
+    <header class="blog-detail__header">
+        <div class="category-wrapper">
+            <span class="category-badge" [ngClass]="post.category">{{ post.category }}</span>
+        </div>
+
+        <h1 class="title">{{ post.title }}</h1>
+
+        <div class="meta-info">
+            <div class="author">
+                <div class="author-avatar">{{ post.author.charAt(0) }}</div>
+                <div class="author-details">
+                    <span class="author-name">{{ post.author }}</span>
+                    <span class="publish-date">{{ post.publishDate | date:'fullDate' }} &bull; {{ post.readTime }} min
+                        read</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="blog-detail__heroImage">
+        <img [src]="post.imageUrl" [alt]="post.title" />
+    </div>
+
+    <div class="blog-detail__content">
+        <!-- Using innerHTML just for mock data rendering, ideally use strict sanitization block in real apps -->
+        <div class="post-body" [innerHTML]="post.content"></div>
+
+        <div class="tags-container">
+            <span class="tag" *ngFor="let tag of post.tags">#{{ tag }}</span>
+        </div>
+    </div>
+</article>

@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  blog-fe:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: khoablog/blog-fe:latest
+    container_name: angular_blog_frontend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    # Environment variables or volumes can be added here if backend APIs exist

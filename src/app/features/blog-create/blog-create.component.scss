@@ -1,0 +1,223 @@
+@import '../../../styles/variables';
+@import '../../../styles/mixins';
+
+.create-post {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: $spacing-6 0 $spacing-12;
+    animation: fadeIn $transition-slow;
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    &__header {
+        text-align: center;
+        margin-bottom: $spacing-10;
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: $font-weight-bold;
+            margin-bottom: $spacing-3;
+            @include text-gradient($color-primary, $color-accent);
+        }
+
+        .page-subtitle {
+            font-size: 1.125rem;
+            color: $color-text-muted;
+        }
+    }
+}
+
+.form-container {
+    background-color: $color-surface-light;
+    border-radius: $border-radius-xl;
+    padding: $spacing-8;
+    box-shadow: $shadow-lg;
+    border: 1px solid $color-border-light;
+
+    @include respond-to('md') {
+        padding: $spacing-10;
+    }
+}
+
+.blog-form {
+
+    .form-row {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-6;
+
+        @include respond-to('md') {
+            flex-direction: row;
+        }
+
+        .half-width {
+            width: 100%;
+
+            @include respond-to('md') {
+                width: 50%;
+            }
+        }
+    }
+
+    .form-group {
+        margin-bottom: $spacing-6;
+        position: relative;
+
+        label {
+            display: block;
+            font-weight: $font-weight-medium;
+            margin-bottom: $spacing-2;
+            color: $color-text-main;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: $spacing-3 $spacing-4;
+            border: 1px solid $color-border-light;
+            border-radius: $border-radius-md;
+            font-family: inherit;
+            font-size: 1rem;
+            color: $color-text-main;
+            background-color: $color-bg-light;
+            transition: all $transition-fast;
+
+            &:focus {
+                outline: none;
+                border-color: $color-primary;
+                box-shadow: 0 0 0 3px rgba($color-primary, 0.15);
+                background-color: $color-surface-light;
+            }
+
+            &.is-invalid {
+                border-color: #ef4444; // Red
+
+                &:focus {
+                    box-shadow: 0 0 0 3px rgba(#ef4444, 0.15);
+                }
+            }
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .select-wrapper {
+            position: relative;
+
+            &::after {
+                content: '▼';
+                font-size: 0.7rem;
+                position: absolute;
+                right: 1rem;
+                top: 50%;
+                transform: translateY(-50%);
+                pointer-events: none;
+                color: $color-text-muted;
+            }
+
+            select {
+                appearance: none;
+                cursor: pointer;
+            }
+        }
+
+        .char-count {
+            text-align: right;
+            font-size: 0.8rem;
+            color: $color-text-muted;
+            margin-top: $spacing-1;
+
+            &.text-danger {
+                color: #ef4444;
+            }
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.85rem;
+            margin-top: $spacing-1;
+            animation: slideDown 0.2s ease;
+        }
+    }
+
+    .editor-group {
+        .editor-wrapper {
+            border-radius: $border-radius-md;
+            overflow: hidden;
+            border: 1px solid $color-border-light;
+
+            &.is-invalid {
+                border-color: #ef4444;
+            }
+
+            // Customize ngx-quill inner styles slightly to match design
+            ::ng-deep .ql-toolbar {
+                background-color: $color-bg-light;
+                border: none !important;
+                border-bottom: 1px solid $color-border-light !important;
+                font-family: inherit;
+            }
+
+            ::ng-deep .ql-container {
+                border: none !important;
+                font-family: inherit;
+                font-size: 1rem;
+            }
+        }
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: $spacing-4;
+        margin-top: $spacing-10;
+        padding-top: $spacing-6;
+        border-top: 1px solid $color-border-light;
+
+        .btn {
+            padding: $spacing-3 $spacing-8;
+            border-radius: $border-radius-full;
+            font-weight: $font-weight-semibold;
+            font-size: 1rem;
+            transition: all $transition-fast;
+
+            &.btn-outline {
+                border: 1px solid $color-border-light;
+                color: $color-text-main;
+
+                &:hover {
+                    background-color: $color-bg-light;
+                    border-color: $color-text-muted;
+                }
+            }
+
+            &.btn-primary {
+                background: linear-gradient(135deg, $color-primary, $color-primary-dark);
+                color: white;
+                box-shadow: $shadow-md;
+
+                &:hover:not([disabled]) {
+                    transform: translateY(-2px);
+                    box-shadow: $shadow-lg;
+                }
+
+                &[disabled] {
+                    opacity: 0.6;
+                    cursor: not-allowed;
+                }
+            }
+        }
+    }
+}

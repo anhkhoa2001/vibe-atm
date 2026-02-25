@@ -1,0 +1,106 @@
+@import '../../../styles/variables';
+@import '../../../styles/mixins';
+
+.footer {
+    background-color: $color-bg-dark;
+    color: $color-text-light;
+    padding-top: $spacing-10;
+    margin-top: auto; // Push to bottom of flex container
+
+    &__container {
+        max-width: $max-width-container;
+        margin: 0 auto;
+        padding: 0 $spacing-4;
+    }
+
+    &__content {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $spacing-8;
+        padding-bottom: $spacing-8;
+
+        @include respond-to('md') {
+            grid-template-columns: 2fr 1fr 1fr;
+        }
+    }
+
+    &__brand {
+        h3 {
+            font-size: 1.5rem;
+            font-weight: $font-weight-bold;
+            margin-bottom: $spacing-4;
+
+            span {
+                color: $color-primary;
+            }
+        }
+
+        p {
+            color: $color-text-muted;
+            max-width: 300px;
+            line-height: 1.6;
+        }
+    }
+
+    &__links,
+    &__socials {
+        h4 {
+            font-size: 1.125rem;
+            font-weight: $font-weight-semibold;
+            margin-bottom: $spacing-4;
+            color: $color-surface-light;
+        }
+    }
+
+    &__links {
+        ul {
+            display: flex;
+            flex-direction: column;
+            gap: $spacing-3;
+
+            a {
+                color: $color-text-muted;
+                transition: color $transition-fast;
+
+                &:hover {
+                    color: $color-primary;
+                }
+            }
+        }
+    }
+
+    &__socials {
+        .social-icons {
+            display: flex;
+            gap: $spacing-4;
+
+            a {
+                @include flex-center;
+                width: 40px;
+                height: 40px;
+                border-radius: $border-radius-full;
+                background-color: rgba(255, 255, 255, 0.05);
+                color: $color-text-light;
+                transition: all $transition-fast;
+
+                &:hover {
+                    background-color: $color-primary;
+                    transform: translateY(-2px);
+                }
+            }
+        }
+    }
+
+    &__bottom {
+        border-top: 1px solid $color-border-dark;
+        padding: $spacing-6 0;
+        text-align: center;
+        color: $color-text-muted;
+        font-size: 0.875rem;
+
+        strong {
+            color: $color-text-light;
+            font-weight: $font-weight-medium;
+        }
+    }
+}

@@ -1,0 +1,83 @@
+<div class="create-post">
+    <div class="create-post__header">
+        <h1 class="page-title">Tạo bài viết mới</h1>
+        <p class="page-subtitle">Chia sẻ kiến thức, kinh nghiệm của bạn với cộng đồng Khoa's Blog.</p>
+    </div>
+
+    <div class="form-container">
+        <form [formGroup]="postForm" (ngSubmit)="onSubmit()" class="blog-form">
+
+            <!-- Tiêu đề -->
+            <div class="form-group">
+                <label for="title">Tiêu đề bài viết</label>
+                <input type="text" id="title" formControlName="title" class="form-control"
+                    placeholder="Nhập tiêu đề hấp dẫn..."
+                    [ngClass]="{ 'is-invalid': f['title'].touched && f['title'].errors }">
+                <div class="error-message" *ngIf="f['title'].touched && f['title'].errors">
+                    <span *ngIf="f['title'].errors['required']">Tiêu đề là bắt buộc.</span>
+                    <span *ngIf="f['title'].errors['minlength']">Tiêu đề phải ít nhất 5 ký tự.</span>
+                </div>
+            </div>
+
+            <!-- Category & Image Wrapper (Grid) -->
+            <div class="form-row">
+                <!-- Category -->
+                <div class="form-group half-width">
+                    <label for="category">Chủ đề</label>
+                    <div class="select-wrapper">
+                        <select id="category" formControlName="category" class="form-control">
+                            <option value="software">Phần mềm (Software)</option>
+                            <option value="security">Bảo mật (Security)</option>
+                            <option value="general">Thảo luận chung</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Image URL -->
+                <div class="form-group half-width">
+                    <label for="imageUrl">URL Ảnh bìa</label>
+                    <input type="text" id="imageUrl" formControlName="imageUrl" class="form-control"
+                        placeholder="https://example.com/image.jpg"
+                        [ngClass]="{ 'is-invalid': f['imageUrl'].touched && f['imageUrl'].errors }">
+                    <div class="error-message" *ngIf="f['imageUrl'].touched && f['imageUrl'].errors">
+                        Bắt buộc phải có ảnh bìa.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tóm tắt -->
+            <div class="form-group">
+                <label for="excerpt">Đoạn tóm tắt (Excerpt)</label>
+                <textarea id="excerpt" formControlName="excerpt" class="form-control textarea" rows="3"
+                    placeholder="Mô tả ngắn gọn về bài viết để hiển thị ở trang chủ..."
+                    [ngClass]="{ 'is-invalid': f['excerpt'].touched && f['excerpt'].errors }"></textarea>
+                <div class="char-count" [class.text-danger]="f['excerpt'].value?.length > 200">
+                    {{ f['excerpt'].value?.length || 0 }}/200
+                </div>
+            </div>
+
+            <!-- Nội dung chính (Rich Text Editor) -->
+            <div class="form-group editor-group">
+                <label>Nội dung bài viết</label>
+                <div class="editor-wrapper" [ngClass]="{ 'is-invalid': f['content'].touched && f['content'].errors }">
+                    <quill-editor formControlName="content" [modules]="quillConfig"
+                        placeholder="Bắt đầu viết nội dung tuyệt vời của bạn ở đây. Có thể chèn ảnh, chỉnh sửa font..."
+                        [styles]="{height: '400px'}"></quill-editor>
+                </div>
+                <div class="error-message" *ngIf="f['content'].touched && f['content'].errors">
+                    Nội dung bài viết không được để trống.
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <button type="button" class="btn btn-outline" routerLink="/">Hủy bỏ</button>
+                <button type="submit" class="btn btn-primary" [disabled]="postForm.invalid || isSubmitting">
+                    <span *ngIf="!isSubmitting">Lưu bài viết</span>
+                    <span *ngIf="isSubmitting" class="spinner">Đang lưu...</span>
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
